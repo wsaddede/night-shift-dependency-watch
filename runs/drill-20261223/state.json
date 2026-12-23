@@ -1,0 +1,9 @@
+{
+  "shiftId": "drill-20261223",
+  "targetDir": "/home/hatch/workspace/goals/night-shift/files/night-shift-dependency-watch/sample-target",
+  "startedAt": "2026-12-23T12:25:55.663Z",
+  "passCount": 2,
+  "lastPassAt": "2026-12-23T12:28:23.577Z",
+  "currentPass": null,
+  "lastCandidatesKey": ""
+}

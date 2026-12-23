@@ -103,3 +103,10 @@ SonarQube Cloud with automatic analysis and the default quality gate.
 ## License
 
 MIT
+
+## Night Shift run log & feedback
+
+- Run log: `runs/night-20261223/` (shift_started 2026-12-23T12:04:30Z, shift_completed 2026-12-23T18:04:31Z, 4 passes). Disclosure: the host process died at 12:31Z and was resumed at 17:52Z from checkpoint; passes ran at the start and end of the 6-hour window. The log shows this honestly; nothing was backfilled.
+- Pull-the-plug drill: `runs/drill-20261223/` (kill -9 mid-pass, resume skipped the completed inspector step).
+- Tool feedback: `FEEDBACK.md`.
+- Demo video (124s): `night-shift-demo.mp4` in this repo root.
