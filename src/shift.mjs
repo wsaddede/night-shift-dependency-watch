@@ -7,6 +7,7 @@
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import path from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const REGISTRY = "https://registry.npmjs.org";
@@ -315,10 +316,12 @@ class Shift {
   callTirion() {
     const taskFile = path.join(this.dir, "tirion-task.md");
     return new Promise((resolve) => {
+      // Absolute binary path + fixed PATH: never resolve via a writable PATH.
+      const tirionBin = process.env.TIRION_BIN ?? path.join(homedir(), ".local", "bin", "tirion");
       execFile(
-        "tirion",
+        tirionBin,
         ["--prompt", `@${taskFile}`, "--cd", this.targetDir, "--format", "result-json", "--prompt-permission-mode", "fail-on-ask"],
-        { timeout: 600_000 },
+        { timeout: 600_000, env: { ...process.env, PATH: "/usr/local/bin:/usr/bin:/bin" } },
         async (err, stdout) => {
           await this.log("tirion_handoff_done", {
             exitCode: err?.code ?? 0,
