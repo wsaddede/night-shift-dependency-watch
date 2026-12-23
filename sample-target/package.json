@@ -1,0 +1,1 @@
+{"dependencies":{"chalk":"4.1.2","commander":"9.4.0","debug":"4.3.4","lodash":"4.17.20","semver":"7.5.4"},"description":"Watched project with deliberately older pinned dependencies. Not installed; the night shift only reads this file.","name":"sample-target","private":true,"version":"1.0.0"}
